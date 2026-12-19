@@ -1,0 +1,365 @@
+//TASK 1
+
+
+public class Task1 {
+ 
+    public static double toFahrenheit(double c) {
+        return c * 9.0 / 5.0 + 32;
+    }
+ 
+    public static void main(String[] args) {
+        System.out.printf("%5s %8s%n", "C", "F");
+ 
+        for (int c = -20; c <= 40; c += 5) {
+            double f = toFahrenheit(c);
+            System.out.printf("%5d %8.1f%n", c, f);
+        }
+    }
+}
+
+
+//TASK 2 
+
+import java.util.Scanner;
+ 
+public class Task2 {
+ 
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Password: ");
+        String password = scanner.nextLine();
+        checkPasswordStrength(password);
+        scanner.close();
+    }
+ 
+    public static void checkPasswordStrength(String password) {
+        boolean hasUpper = false, hasLower = false, hasDigit = false, hasSymbol = false;
+ 
+        for (int i = 0; i < password.length(); i++) {
+            char ch = password.charAt(i);
+            if (Character.isUpperCase(ch)) hasUpper = true;
+            else if (Character.isLowerCase(ch)) hasLower = true;
+            else if (Character.isDigit(ch)) hasDigit = true;
+            else if (!Character.isLetterOrDigit(ch)) hasSymbol = true;
+        }
+ 
+        int score = 0;
+        String missing = "";
+        if (password.length() >= 8) score++; else missing += ", at least 8 characters";
+        if (hasUpper) score++; else missing += ", uppercase letter";
+        if (hasLower) score++; else missing += ", lowercase letter";
+        if (hasDigit) score++; else missing += ", digit";
+        if (hasSymbol) score++; else missing += ", symbol";
+ 
+        String status = score <= 2 ? "Weak" : score <= 4 ? "Medium" : "Strong";
+        System.out.println("Score: " + score + "/5 -> " + status);
+ 
+        if (score < 5) {
+            System.out.println("Missing: " + missing.substring(2));
+        }
+    }
+}
+
+// TASK 3 
+
+import java.util.Scanner;
+import java.util.Random;
+
+public class Task3 {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        Random random = new Random();
+
+        final int MAX_TRIES = 6;
+
+        
+        int targetNumber = random.nextInt(50) + 1;
+        int triesLeft = MAX_TRIES;
+        boolean hasWon = false;
+
+        System.out.println("=== Guessing Game (1 - 50) ===");
+        System.out.println("I have picked a number between 1 and 50. Try to guess it!");
+
+        
+        while (triesLeft > 0 && !hasWon) {
+            System.out.print("Guess (1-50): ");
+
+            
+            if (!scanner.hasNextInt()) {
+                System.out.println("Invalid input. Please enter a valid integer.");
+                scanner.next(); // очищаем некорректный ввод
+                continue; // переходим к следующей итерации, НЕ тратя попытку
+            }
+
+            int guess = scanner.nextInt();
+
+            
+            if (guess < 1 || guess > 50) {
+                System.out.println("Please enter a number from 1 to 50.");
+                continue;
+            }
+
+            
+            if (guess == targetNumber) {
+                hasWon = true;
+            } else if (guess < targetNumber) {
+                triesLeft--;
+                System.out.println("Higher. " + triesLeft + " tries left.");
+            } else {
+                triesLeft--;
+                System.out.println("Lower. " + triesLeft + " tries left.");
+            }
+        }
+
+        
+        if (hasWon) {
+            int triesUsed = MAX_TRIES - triesLeft + 1;
+            System.out.println("Congratulations! You guessed the number in " + triesUsed + " tries.");
+        } else {
+            System.out.println("Game over! You ran out of tries. The hidden number was: " + targetNumber);
+        }
+
+        scanner.close();
+    }
+}
+
+//TASK 4 
+
+public class Task4 {
+    public static void main(String[] args) {
+        
+        String[] items = {"Notebook", "Backpack", "Pen", "Folder", "Pencil"};
+        double[] prices = {3.50, 45.00, 1.25, 4.00, 0.75};
+        int[] quantities = {4, 1, 10, 3, 5};
+
+       
+        System.out.printf("%-10s %6s %4s %8s%n", "Item", "Price", "Qty", "Total");
+
+        double subtotal = 0.0;
+
+       
+        for (int i = 0; i < items.length; i++) {
+            double lineTotal = prices[i] * quantities[i];
+            subtotal += lineTotal;
+
+            System.out.printf("%-10s %6.2f %4d %8.2f%n",
+                    items[i], prices[i], quantities[i], lineTotal);
+        }
+
+        System.out.println();
+        System.out.printf("%-23s%8.2f%n", "Subtotal:", subtotal);
+
+               double discount = 0.0;
+        if (subtotal > 100.0) {
+            discount = subtotal * 0.10;
+            System.out.printf("%-23s%8.2f%n", "Discount (10%):", -discount);
+        }
+
+        double finalTotal = subtotal - discount;
+        System.out.printf("%-23s%8.2f%n", "Total:", finalTotal);
+    }
+}
+
+
+//TASK 5 
+
+
+import java.util.Scanner;
+
+public class Task5 {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Text: ");
+        String text = scanner.nextLine();
+
+      
+        int wordsCount = 0;
+        int vowelsCount = 0;
+        int consonantsCount = 0;
+        int digitsCount = 0;
+        int spacesCount = 0;
+
+              for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+
+            if (c == ' ') {
+                spacesCount++;
+            } else if (Character.isDigit(c)) {
+                digitsCount++;
+            } else if (Character.isLetter(c)) {
+                // Игнорируем регистр при подсчете гласных
+                char lowerC = Character.toLowerCase(c);
+                if (lowerC == 'a' || lowerC == 'e' || lowerC == 'i' || lowerC == 'o' || lowerC == 'u') {
+                    vowelsCount++;
+                } else {
+                    consonantsCount++;
+                }
+            }
+        }
+
+                String longestWord = "";
+        
+              String trimmedText = text.trim();
+        if (!trimmedText.isEmpty()) {
+            String[] words = trimmedText.split("\\s+");
+            wordsCount = words.length;
+
+            longestWord = words[0];
+            for (int i = 1; i < words.length; i++) {
+                // Если текущее слово длиннее, запоминаем его. 
+                // При равенстве длин выбирается первое (так как условие strict >)
+                if (words[i].length() > longestWord.length()) {
+                    longestWord = words[i];
+                }
+            }
+        }
+
+               System.out.println("Words: " + wordsCount);
+        System.out.println("Vowels: " + vowelsCount);
+        System.out.println("Consonants: " + consonantsCount);
+        System.out.println("Digits: " + digitsCount);
+        System.out.println("Spaces: " + spacesCount);
+        System.out.println("Longest word: " + longestWord);
+
+        scanner.close();
+    }
+}
+
+
+//TASK 6 
+
+import java.util.Scanner;
+import java.util.Arrays;
+ 
+public class Task6 {
+ 
+    public static boolean isPrime(int n) {
+        if (n < 2) return false;
+        for (int i = 2; i <= Math.sqrt(n); i++) {
+            if (n % i == 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+ 
+    public static int[] primeFactors(int n) {
+        int[] factors = new int[32];
+        int count = 0;
+        int divisor = 2;
+ 
+        while (n > 1) {
+            while (n % divisor == 0) {
+                factors[count++] = divisor;
+                n /= divisor;
+            }
+            divisor++;
+        }
+ 
+        return Arrays.copyOf(factors, count);
+    }
+ 
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+ 
+        System.out.print("Number: ");
+        
+               if (!scanner.hasNextInt()) {
+            System.out.println("Invalid input. Please enter a valid integer.");
+            scanner.close();
+            return;
+        }
+ 
+        int number = scanner.nextInt();
+ 
+               if (number < 2) {
+            System.out.println("Error: Number must be 2 or greater for prime factorization.");
+            scanner.close();
+            return;
+        }
+ 
+        int[] factors = primeFactors(number);
+ 
+                StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < factors.length; i++) {
+            sb.append(factors[i]);
+            if (i < factors.length - 1) {
+                sb.append(" x ");
+            }
+        }
+ 
+        System.out.println(sb.toString());
+ 
+        scanner.close();
+    }
+}
+
+//TASK 7 
+
+public class Task7 {
+
+       public static double studentAverage(int[][] scores, int studentIndex) {
+        int sum = 0;
+        int subjectsCount = scores[studentIndex].length;
+        for (int j = 0; j < subjectsCount; j++) {
+            sum += scores[studentIndex][j];
+        }
+        return (double) sum / subjectsCount;
+    }
+
+     public static double subjectAverage(int[][] scores, int subjectIndex) {
+        int sum = 0;
+        int studentsCount = scores.length;
+        for (int i = 0; i < studentsCount; i++) {
+            sum += scores[i][subjectIndex];
+        }
+        return (double) sum / studentsCount;
+    }
+
+    public static void main(String[] args) {
+        // Двумерный массив: 4 студента (строки) и 3 предмета (столбцы)
+        int[][] scores = {
+            {85, 90, 78},
+            {70, 65, 80},
+            {95, 92, 93},
+            {60, 68, 67}
+        };
+
+        System.out.println("=== Grade Book Analysis ===");
+
+               System.out.print("Student averages: ");
+        double bestAverage = -1;
+        int bestStudent = 0;
+
+        for (int i = 0; i < scores.length; i++) {
+            double avg = studentAverage(scores, i);
+            System.out.printf("%.1f ", avg);
+            
+            if (avg > bestAverage) {
+                bestAverage = avg;
+                bestStudent = i; // индекс студента (можно вывести i + 1, если нумерация с 1)
+            }
+        }
+        System.out.println();
+
+        System.out.print("Subject averages: ");
+        double lowestSubjectAvg = Double.MAX_VALUE;
+        int hardestSubject = 0;
+
+        for (int j = 0; j < scores[0].length; j++) {
+            double avg = subjectAverage(scores, j);
+            System.out.printf("%.1f ", avg);
+
+            if (avg < lowestSubjectAvg) {
+                lowestSubjectAvg = avg;
+                hardestSubject = j; // индекс предмета
+            }
+        }
+        System.out.println();
+
+     
+        System.out.println("Best student: " + (bestStudent + 1));
+        System.out.println("Hardest subject: " + (hardestSubject + 1));
+    }
+}
