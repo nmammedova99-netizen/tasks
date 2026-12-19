@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <title>Dərs 2 - Tapşırıqlar</title>
+</head>
+<body>
+
+    <div class="profil">
+        <h2>Profil</h2>
+        <p>Mən Nisə, Xəzər Universitetində Komputer elmləri ixtisası üzrə təhsil alıram.</p>
+    </div>
+
+    <div class="bacariqlar">
+        <h2>Bacarıqlar</h2>
+        <p>Mən hazırda Python, C və HTML proqramlaşdırma dillərini öyrənirəm.</p>
+    </div>
+
+    <div class="sifarisler">
+        <h2>Sifarişlərim</h2>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Məhsul</th>
+                    <th>Say</th>
+                    <th>Qiymət</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Noutbuk</td>
+                    <td>1</td>
+                    <td>1200 AZN</td>
+                </tr>
+                <tr>
+                    <td>Siçan</td>
+                    <td>2</td>
+                    <td>30 AZN</td>
+                </tr>
+                <tr>
+                    <td>Klaviatura</td>
+                    <td>1</td>
+                    <td>45 AZN</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <br>
+
+    <div class="alis-veris">
+        <h2>Alış-veriş siyahım</h2>
+        <ul>
+            <li class="item">Süd</li>
+            <li class="item">Çörək</li>
+            <li class="item">Yumurta</li>
+            <li class="item">Meyvə</li>
+            <li class="item">Kofe</li>
+        </ul>
+    </div>
+
+    <br>
+
+    <div class="elaqe">
+        <h2>Əlaqə</h2>
+        <form action="/contact" method="POST">
+            <p>
+                <label for="name">Ad:</label><br>
+                <input type="text" id="name" name="name" placeholder="Adınızı daxil edin">
+            </p>
+            <p>
+                <label for="email">Email:</label><br>
+                <input type="email" id="email" name="email" required placeholder="example@mail.com">
+            </p>
+            <p>
+                <label for="message">Mesaj:</label><br>
+                <textarea id="message" name="message" rows="4" cols="40" placeholder="Mesajınızı bura yazın..."></textarea>
+            </p>
+            <button type="submit">Göndər</button>
+        </form>
+    </div>
+
+</body>
+</html>
